@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Otorisasi akun penjual/admin LeleKu Express.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID penjual." },
+        "email": { "type": "string", "description": "Email Google penjual." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Waktu server saat ditambahkan (FieldValue.serverTimestamp)." }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Konfigurasi toko, koordinat kolam utama, tarif ongkir GPS, dan info rekening pembayaran.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string" },
+        "storeAddress": { "type": "string" },
+        "storeLat": { "type": "number" },
+        "storeLng": { "type": "number" },
+        "baseShippingFee": { "type": "integer" },
+        "shippingFeePerKm": { "type": "integer" },
+        "maxDeliveryKm": { "type": "number" },
+        "bankName": { "type": "string" },
+        "bankAccountNumber": { "type": "string" },
+        "bankAccountHolder": { "type": "string" },
+        "qrisMerchantName": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName", "storeAddress", "storeLat", "storeLng",
+        "baseShippingFee", "shippingFeePerKm", "maxDeliveryKm",
+        "bankName", "bankAccountNumber", "bankAccountHolder",
+        "qrisMerchantName", "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pembeli terautentikasi Google.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "profileCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "name", "email", "phone", "address",
+        "latitude", "longitude", "profileCompleted", "createdAt", "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produk lele yang dijual di toko.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["SEGAR_HIDUP", "SIAP_MASAK", "OLAHAN_BUMBU", "PAKET_USAHA"] },
+        "description": { "type": "string" },
+        "pricePerUnit": { "type": "integer" },
+        "unitLabel": { "type": "string" },
+        "stock": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "category", "description", "pricePerUnit",
+        "unitLabel", "stock", "imageKey", "available", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pesanan lele real-time lengkap dengan hasil verifikasi AI dan koordinat pelacakan GPS.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "buyerPhone": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "integer" },
+        "shippingFee": { "type": "integer" },
+        "distanceKm": { "type": "number" },
+        "totalAmount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["QRIS", "BANK_TRANSFER", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "AI_VERIFIED", "NEEDS_REVIEW", "CONFIRMED", "REJECTED", "COD_PENDING"] },
+        "orderStatus": { "type": "string", "enum": ["MENUNGGU_PEMBAYARAN", "TERKONFIRMASI", "DIPROSES", "DIKIRIM", "SELESAI", "DIBATALKAN"] },
+        "aiDetectedAmount": { "type": "integer" },
+        "aiSenderName": { "type": "string" },
+        "aiBankName": { "type": "string" },
+        "aiReferenceCode": { "type": "string" },
+        "aiConfidence": { "type": "integer" },
+        "aiSummary": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "buyerLat": { "type": "number" },
+        "buyerLng": { "type": "number" },
+        "courierLat": { "type": "number" },
+        "courierLng": { "type": "number" },
+        "courierName": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "buyerName", "buyerPhone", "items", "subtotal",
+        "shippingFee", "distanceKm", "totalAmount", "paymentMethod",
+        "paymentStatus", "orderStatus", "deliveryAddress",
+        "buyerLat", "buyerLng", "courierLat", "courierLng", "courierName",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CashflowEntry": {
+      "title": "CashflowEntry",
+      "description": "Pencatatan arus kas manual (pemasukan, pengeluaran operasional, kerugian/susut).",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["INCOME", "EXPENSE", "LOSS"] },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "recordedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "category", "title", "amount", "recordedBy", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Riwayat notifikasi status pesanan dan pengantaran pembeli.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "title", "body", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Daftar penjual/admin terotorisasi."
+    },
+    "/store_config/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Konfigurasi toko, lokasi kolam, tarif ongkir GPS, dan rekening tujuan."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pembeli terisolasi per pengguna."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Notifikasi status pesanan milik pembeli."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Katalog produk lele dan stok real-time."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pesanan lele real-time dengan hasil verifikasi AI dan pelacakan GPS."
+    },
+    "/cashflow/{entryId}": {
+      "schema": { "$ref": "#/entities/CashflowEntry" },
+      "description": "Buku kas pemasukan, pengeluaran, dan kerugian khusus penjual."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">LeleKu Express</string>
+    <string name="app_tagline">Lele segar langsung dari kolam, antar cepat &amp; transparan</string>
+    <string name="auth_google_button">Masuk dengan Google</string>
+    <string name="auth_signing_in">Menghubungkan akun…</string>
+    <string name="profile_setup_title">Lengkapi Profil Pembeli</string>
+    <string name="nav_catalog">Belanja</string>
+    <string name="nav_orders">Pesanan</string>
+    <string name="nav_notifications">Notifikasi</string>
+    <string name="nav_profile">Profil</string>
+    <string name="admin_nav_overview">Analitik</string>
+    <string name="admin_nav_orders">Pesanan</string>
+    <string name="admin_nav_products">Produk</string>
+    <string name="admin_nav_cashflow">Keuangan</string>
+    <string name="checkout_title">Checkout Pesanan</string>
+    <string name="checkout_pay_qris">QRIS Instan</string>
+    <string name="checkout_pay_bank">Transfer Bank</string>
+    <string name="checkout_pay_cod">COD (Bayar di Tempat)</string>
+</resources>

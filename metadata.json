@@ -1,0 +1,6 @@
+{
+  "name": "LeleKu Express",
+  "description": "Aplikasi belanja lele online real-time dengan verifikasi transfer AI, COD GPS Google Maps, pelacakan kurir langsung, dan manajemen keuangan toko.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
